@@ -68,7 +68,7 @@ export default function TodoForm({ onAdd }: TodoFormProps) {
             required: "Task text is required",
           })}
           style={{ flex: 1, padding: "8px" }}
-          maxLength="30"
+          maxLength={30}
         />
 
         <select
