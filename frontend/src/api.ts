@@ -2,7 +2,7 @@ import axios from "axios";
 import type { Todo, TodoFormInputs } from "./types";
 
 const api = axios.create({
-  baseURL: "http://localhost:3000",
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000",
 });
 
 export const getTodos = async (category?: string) => {
@@ -30,7 +30,7 @@ export const deleteTodo = async (id: number) => {
 };
 
 export const getCategories = async () => {
-  console.log('a');
+  console.log("a");
   const response = await api.get<string[]>("/categories");
   return response.data;
 };
